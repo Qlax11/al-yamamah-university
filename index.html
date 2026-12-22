@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Yamamah University — Student Project</title>
+  <meta name="description" content="An unofficial student-made website about Al Yamamah University in Riyadh, Saudi Arabia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="notice" role="note">
+    <span data-i18n="notice">Unofficial student project — not affiliated with Al Yamamah University. For official information visit</span>
+    <a href="https://yu.edu.sa" target="_blank" rel="noopener">yu.edu.sa</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark">YU</span>
+        <span class="brand-text">
+          <strong data-i18n="brand">Al Yamamah University</strong>
+          <small data-i18n="brandSub">Riyadh · Saudi Arabia</small>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#colleges" data-i18n="navColleges">Colleges</a>
+        <a href="#admissions" data-i18n="navAdmissions">Admissions</a>
+        <a href="#life" data-i18n="navLife">Campus Life</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <button class="lang-toggle" type="button" aria-label="Switch language">العربية</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow" data-i18n="heroEyebrow">Private university · Est. 2001</p>
+        <h1 data-i18n="heroTitle">Shaping the leaders of tomorrow's Saudi Arabia</h1>
+        <p class="lead" data-i18n="heroLead">Al Yamamah University offers English-taught programs in business, engineering, computing and law, with a focus on entrepreneurship and real-world practice.</p>
+        <div class="hero-actions">
+          <a href="#colleges" class="btn btn-primary" data-i18n="heroCta1">Explore programs</a>
+          <a href="#admissions" class="btn btn-ghost" data-i18n="heroCta2">How to apply</a>
+        </div>
+      </div>
+      <div class="hero-pattern" aria-hidden="true"></div>
+    </section>
+
+    <!-- Quick facts -->
+    <section class="facts">
+      <div class="container facts-grid">
+        <div class="fact"><span class="fact-num">2001</span><span class="fact-label" data-i18n="fact1">Year founded</span></div>
+        <div class="fact"><span class="fact-num">4</span><span class="fact-label" data-i18n="fact2">Colleges</span></div>
+        <div class="fact"><span class="fact-num" data-i18n="fact3num">EN</span><span class="fact-label" data-i18n="fact3">Language of instruction</span></div>
+        <div class="fact"><span class="fact-num" data-i18n="fact4num">RUH</span><span class="fact-label" data-i18n="fact4">Based in Riyadh</span></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow" data-i18n="aboutEyebrow">About the university</p>
+          <h2 data-i18n="aboutTitle">A tradition of private higher education</h2>
+        </div>
+        <div class="prose">
+          <p data-i18n="aboutP1">Al Yamamah began in 2001 as Al Yamamah College, one of the early private higher-education institutions in Saudi Arabia, and later grew into a full university.</p>
+          <p data-i18n="aboutP2">Its programs are designed around the needs of the Saudi economy, combining academic study with internships, industry partnerships and a strong culture of entrepreneurship.</p>
+          <ul class="values">
+            <li data-i18n="value1">Entrepreneurship & innovation</li>
+            <li data-i18n="value2">Industry-connected learning</li>
+            <li data-i18n="value3">Ethics & community service</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colleges -->
+    <section id="colleges" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow center" data-i18n="collegesEyebrow">Academics</p>
+        <h2 class="center" data-i18n="collegesTitle">Our colleges</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">📊</div>
+            <h3 data-i18n="c1Title">College of Business Administration</h3>
+            <p data-i18n="c1Text">Accounting, finance, management, marketing and related business disciplines.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🏛️</div>
+            <h3 data-i18n="c2Title">College of Engineering & Architecture</h3>
+            <p data-i18n="c2Text">Architecture and engineering programs built on design studios and hands-on labs.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">💻</div>
+            <h3 data-i18n="c3Title">College of Computer & Information Systems</h3>
+            <p data-i18n="c3Text">Computing and information systems for the digital economy and Vision 2030.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⚖️</div>
+            <h3 data-i18n="c4Title">College of Law</h3>
+            <p data-i18n="c4Text">Legal education grounded in Saudi regulations and international business law.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admissions -->
+    <section id="admissions" class="section">
+      <div class="container">
+        <p class="eyebrow center" data-i18n="admEyebrow">Admissions</p>
+        <h2 class="center" data-i18n="admTitle">Your path to Al Yamamah</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <h3 data-i18n="s1Title">Choose a program</h3>
+            <p data-i18n="s1Text">Browse the colleges and pick the degree that fits your goals.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3 data-i18n="s2Title">Prepare documents</h3>
+            <p data-i18n="s2Text">High-school certificate, national ID or iqama, and test scores if required.</p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <h3 data-i18n="s3Title">Apply online</h3>
+            <p data-i18n="s3Text">Submit your application through the official admissions portal.</p>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <h3 data-i18n="s4Title">Start your journey</h3>
+            <p data-i18n="s4Text">Attend orientation and begin your studies.</p>
+          </li>
+        </ol>
+        <p class="center">
+          <a class="btn btn-primary" href="https://yu.edu.sa" target="_blank" rel="noopener" data-i18n="admCta">Visit the official admissions site</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Campus life -->
+    <section id="life" class="section section-dark">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow light" data-i18n="lifeEyebrow">Campus life</p>
+          <h2 data-i18n="lifeTitle">More than a classroom</h2>
+          <p data-i18n="lifeText">Student clubs, sports, competitions and entrepreneurship events give every student a chance to lead, build and connect.</p>
+        </div>
+        <div class="tiles">
+          <div class="tile" data-i18n="t1">Student clubs</div>
+          <div class="tile" data-i18n="t2">Sports</div>
+          <div class="tile" data-i18n="t3">Startup events</div>
+          <div class="tile" data-i18n="t4">Library & labs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow" data-i18n="contactEyebrow">Get in touch</p>
+          <h2 data-i18n="contactTitle">Contact</h2>
+          <p data-i18n="contactText">This is a student project. For admissions, phone numbers and campus addresses, please use the official university website.</p>
+          <a class="btn btn-ghost-dark" href="https://yu.edu.sa" target="_blank" rel="noopener">yu.edu.sa ↗</a>
+        </div>
+        <form class="contact-form" onsubmit="return false;">
+          <label><span data-i18n="fName">Name</span><input type="text" required /></label>
+          <label><span data-i18n="fEmail">Email</span><input type="email" required /></label>
+          <label><span data-i18n="fMsg">Message</span><textarea rows="4" required></textarea></label>
+          <button class="btn btn-primary" type="submit" data-i18n="fSend">Send (demo)</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> · <span data-i18n="footer">Unofficial student project. Al Yamamah University name belongs to its owner.</span></p>
+      <a href="#top" data-i18n="backTop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
