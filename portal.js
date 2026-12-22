@@ -190,6 +190,7 @@
       const r = (h - START_H) * perHour + 2;
       html += `<div class="cal-time" style="grid-row:${r} / span ${perHour}">${String(h).padStart(2, "0")}:00</div>`;
     }
+    let n = 0;
     state.courses.forEach((c) =>
       c.days.forEach((d) => {
         const i = DAYS.indexOf(d);
@@ -198,12 +199,23 @@
         if (i < 0 || e <= s) return;
         const r = Math.round((s - START_H * 60) / STEP) + 2;
         const span = Math.max(1, Math.round((e - s) / STEP));
-        html += `<button type="button" class="cal-block" data-id="${c.id}" style="grid-column:${i + 2};grid-row:${r} / span ${span};--c:${esc(c.color)}">
+        html += `<button type="button" class="cal-block" data-id="${c.id}" style="grid-column:${i + 2};grid-row:${r} / span ${span};--c:${esc(c.color)};--i:${n++}">
           <strong>${esc(c.code)}</strong><span>${esc(c.start)}–${esc(c.end)}</span><span>${esc(c.room)}</span></button>`;
       })
     );
+    // Red "now" line in today's column, like a phone calendar
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    if (today <= 4 && nowMin >= START_H * 60 && nowMin < END_H * 60) {
+      const off = nowMin - START_H * 60;
+      html += `<div class="cal-now" aria-hidden="true" style="grid-column:${today + 2};grid-row:${Math.floor(off / STEP) + 2};--f:${(off % STEP) / STEP}"></div>`;
+    }
     el.innerHTML = html;
   }
+  setInterval(() => {
+    renderToday();
+    renderCalendar();
+  }, 60000);
 
   $("#calendar").addEventListener("click", (e) => {
     const b = e.target.closest(".cal-block");
@@ -282,7 +294,7 @@
     if (!state.courses.length) return (list.innerHTML = `<p class="empty">${t("noCourses")}</p>`);
 
     list.innerHTML = state.courses
-      .map((c) => {
+      .map((c, idx) => {
         const n = c.absences.length;
         const max = maxOf(c);
         const ratio = n / max;
@@ -294,7 +306,7 @@
           .sort()
           .map((d) => `<li>${fmtDate(d)}<button type="button" class="chip-x" data-date="${esc(d)}" aria-label="${t("remove")}">×</button></li>`)
           .join("");
-        return `<article class="abs-card ${status}" data-id="${c.id}" style="--c:${esc(c.color)}">
+        return `<article class="abs-card ${status}" data-id="${c.id}" style="--c:${esc(c.color)};--i:${idx}">
           <header>
             <div><strong>${esc(c.code)}</strong><span>${esc(c.title)}</span></div>
             <div class="abs-count"><b>${n}</b>/<input type="number" class="abs-max" min="1" max="99" value="${max}" aria-label="${t("maxLabel")}" /></div>
@@ -311,10 +323,28 @@
       .join("");
   }
 
+  // Re-render, then animate the changed card: the count pops and the bar slides
+  // from its previous width to the new one.
+  function rerenderWithFeedback(c, fromPct) {
+    renderAbsences();
+    const card = $(`.abs-card[data-id="${c.id}"]`);
+    if (!card) return;
+    card.classList.add("bump");
+    const bar = card.querySelector(".bar span");
+    const target = bar.style.width;
+    bar.style.transition = "none";
+    bar.style.width = fromPct + "%";
+    void bar.offsetWidth;
+    bar.style.transition = "";
+    bar.style.width = target;
+  }
+  const pctOf = (c) => Math.min(100, (c.absences.length / maxOf(c)) * 100);
+
   $("#absence-list").addEventListener("click", (e) => {
     const card = e.target.closest(".abs-card");
     const c = card && byId(card.dataset.id);
     if (!c) return;
+    const before = pctOf(c);
     const x = e.target.closest(".chip-x");
     if (e.target.closest(".abs-plus")) {
       c.absences.push(card.querySelector(".abs-date").value || todayISO());
@@ -323,16 +353,17 @@
       if (i > -1) c.absences.splice(i, 1);
     } else return;
     save();
-    renderAbsences();
+    rerenderWithFeedback(c, before);
   });
 
   $("#absence-list").addEventListener("change", (e) => {
     if (!e.target.matches(".abs-max")) return;
     const c = byId(e.target.closest(".abs-card").dataset.id);
+    const before = pctOf(c);
     const v = parseInt(e.target.value, 10);
     c.maxAbs = v > 0 ? v : null;
     save();
-    renderAbsences();
+    rerenderWithFeedback(c, before);
   });
 
   // ---------- contact professor ----------
@@ -349,7 +380,7 @@
     $("#prof-list").innerHTML = state.courses.length
       ? state.courses
           .map(
-            (c) => `<article class="prof-card" data-id="${c.id}" style="--c:${esc(c.color)}">
+            (c, idx) => `<article class="prof-card" data-id="${c.id}" style="--c:${esc(c.color)};--i:${idx}">
               <h3>${esc(c.prof)}</h3>
               <p>${esc(c.code)} · ${esc(c.title)}</p>
               <p>${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : t("noEmail")}</p>
