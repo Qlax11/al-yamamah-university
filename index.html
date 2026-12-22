@@ -32,6 +32,7 @@
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#colleges" data-i18n="navColleges">Colleges</a>
         <a href="#admissions" data-i18n="navAdmissions">Admissions</a>
+        <a href="#portal" class="nav-portal" data-i18n="navPortal">Student Portal</a>
         <a href="#life" data-i18n="navLife">Campus Life</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
         <button class="lang-toggle" type="button" aria-label="Switch language">العربية</button>
@@ -146,6 +147,64 @@
       </div>
     </section>
 
+    <!-- Student portal -->
+    <section id="portal" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow center" data-i18n="portalEyebrow">Student portal</p>
+        <h2 class="center" data-i18n="portalTitle">My semester</h2>
+        <p class="center hint" data-i18n="portalHint">Your classes, absences and messages are saved only in this browser.</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="schedule" data-i18n="tabSchedule">📅 Class calendar</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="absences" data-i18n="tabAbsences">📋 Absences</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="contact" data-i18n="tabContact">✉️ Contact professor</button>
+        </div>
+
+        <!-- Class calendar -->
+        <div class="tab-panel" id="panel-schedule" role="tabpanel">
+          <div class="panel-bar">
+            <p id="today-summary" class="today-summary"></p>
+            <div class="panel-actions">
+              <button class="btn btn-small btn-primary" type="button" id="add-class" data-i18n="addClass">+ Add class</button>
+              <button class="btn btn-small btn-ghost-dark" type="button" id="reset-demo" data-i18n="resetDemo">Reset demo</button>
+              <button class="btn btn-small btn-ghost-dark" type="button" id="clear-all" data-i18n="clearAll">Clear all</button>
+            </div>
+          </div>
+          <div class="cal-scroll"><div id="calendar" class="calendar"></div></div>
+          <p class="hint" data-i18n="calHint">Tip: click a class to edit or delete it.</p>
+        </div>
+
+        <!-- Absences -->
+        <div class="tab-panel" id="panel-absences" role="tabpanel" hidden>
+          <div class="panel-bar"><p id="absence-summary" class="today-summary"></p></div>
+          <div id="absence-list" class="abs-grid"></div>
+          <p class="hint" data-i18n="absHint">The default limit is 25% of a 15-week semester's sessions. Check your college's attendance policy and change the limit if needed.</p>
+        </div>
+
+        <!-- Contact professor -->
+        <div class="tab-panel" id="panel-contact" role="tabpanel" hidden>
+          <div class="contact-layout">
+            <div id="prof-list" class="prof-list"></div>
+            <form id="prof-form" class="contact-form">
+              <div class="form-grid">
+                <label><span data-i18n="cfName">Your name</span><input name="sname" type="text" autocomplete="name" /></label>
+                <label><span data-i18n="cfId">Student ID</span><input name="sid" type="text" /></label>
+              </div>
+              <label><span data-i18n="cfProf">Professor / course</span><select name="course"></select></label>
+              <label><span data-i18n="cfTpl">Message type</span><select name="tpl"></select></label>
+              <label><span data-i18n="cfSubject">Subject</span><input name="subject" type="text" required /></label>
+              <label><span data-i18n="cfBody">Message</span><textarea name="body" rows="9" required></textarea></label>
+              <div class="panel-actions">
+                <button class="btn btn-primary" type="submit" data-i18n="cfSend">Open in email app</button>
+                <button class="btn btn-ghost-dark" type="button" id="copy-msg" data-i18n="cfCopy">Copy message</button>
+              </div>
+              <p class="form-status" id="prof-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Campus life -->
     <section id="life" class="section section-dark">
       <div class="container two-col">
@@ -172,7 +231,7 @@
           <p data-i18n="contactText">This is a student project. For admissions, phone numbers and campus addresses, please use the official university website.</p>
           <a class="btn btn-ghost-dark" href="https://yu.edu.sa" target="_blank" rel="noopener">yu.edu.sa ↗</a>
         </div>
-        <form class="contact-form" onsubmit="return false;">
+        <form class="contact-form" id="demo-form" onsubmit="return false;">
           <label><span data-i18n="fName">Name</span><input type="text" required /></label>
           <label><span data-i18n="fEmail">Email</span><input type="email" required /></label>
           <label><span data-i18n="fMsg">Message</span><textarea rows="4" required></textarea></label>
@@ -190,6 +249,39 @@
     </div>
   </footer>
 
+  <!-- Add / edit class dialog -->
+  <dialog id="class-dialog" class="dialog">
+    <form id="class-form" method="dialog">
+      <h3 id="dialog-title"></h3>
+      <div class="form-grid">
+        <label><span data-i18n="pCode">Course code</span><input name="code" type="text" maxlength="12" required /></label>
+        <label><span data-i18n="pName">Course name</span><input name="title" type="text" required /></label>
+        <label><span data-i18n="pProf">Professor</span><input name="prof" type="text" required /></label>
+        <label><span data-i18n="pEmail">Professor email</span><input name="email" type="email" /></label>
+        <label><span data-i18n="pOffice">Office hours</span><input name="office" type="text" /></label>
+        <label><span data-i18n="pRoom">Room</span><input name="room" type="text" /></label>
+        <label><span data-i18n="pStart">Starts</span><input name="start" type="time" required /></label>
+        <label><span data-i18n="pEnd">Ends</span><input name="end" type="time" required /></label>
+      </div>
+      <fieldset>
+        <legend data-i18n="pDays">Days</legend>
+        <div id="day-picks" class="picks"></div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="pColor">Color</legend>
+        <div id="color-picks" class="picks"></div>
+      </fieldset>
+      <p class="form-error" id="class-error" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-small btn-danger" type="button" id="delete-class" data-i18n="pDelete">Delete</button>
+        <span class="spacer"></span>
+        <button class="btn btn-small btn-ghost-dark" type="button" id="cancel-class" data-i18n="pCancel">Cancel</button>
+        <button class="btn btn-small btn-primary" type="submit" data-i18n="pSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="script.js"></script>
+  <script src="portal.js"></script>
 </body>
 </html>

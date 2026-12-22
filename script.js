@@ -63,6 +63,40 @@ const ar = {
   fSend: "إرسال (تجريبي)",
   footer: "مشروع طلابي غير رسمي. اسم جامعة اليمامة ملك لأصحابه.",
   backTop: "العودة للأعلى ↑",
+  // Student portal
+  navPortal: "بوابة الطالب",
+  portalEyebrow: "بوابة الطالب",
+  portalTitle: "فصلي الدراسي",
+  portalHint: "تُحفظ محاضراتك وغياباتك ورسائلك في هذا المتصفح فقط.",
+  tabSchedule: "📅 جدول المحاضرات",
+  tabAbsences: "📋 الغياب",
+  tabContact: "✉️ مراسلة الأستاذ",
+  addClass: "+ إضافة مقرر",
+  resetDemo: "استعادة المثال",
+  clearAll: "مسح الكل",
+  calHint: "تلميح: اضغط على أي محاضرة لتعديلها أو حذفها.",
+  absHint: "الحد الافتراضي هو 25% من محاضرات فصل مدته 15 أسبوعاً. راجع لائحة الحضور في كليتك وعدّل الحد عند الحاجة.",
+  cfName: "اسمك",
+  cfId: "الرقم الجامعي",
+  cfProf: "الأستاذ / المقرر",
+  cfTpl: "نوع الرسالة",
+  cfSubject: "الموضوع",
+  cfBody: "الرسالة",
+  cfSend: "فتح في تطبيق البريد",
+  cfCopy: "نسخ الرسالة",
+  pCode: "رمز المقرر",
+  pName: "اسم المقرر",
+  pProf: "الأستاذ",
+  pEmail: "بريد الأستاذ",
+  pOffice: "الساعات المكتبية",
+  pRoom: "القاعة",
+  pStart: "يبدأ",
+  pEnd: "ينتهي",
+  pDays: "الأيام",
+  pColor: "اللون",
+  pDelete: "حذف",
+  pCancel: "إلغاء",
+  pSave: "حفظ",
 };
 
 const nodes = document.querySelectorAll("[data-i18n]");
@@ -83,6 +117,7 @@ function applyLang(next) {
   langBtn.textContent = next === "ar" ? "English" : "العربية";
   localStorage.setItem("yu-lang", next);
   lang = next;
+  document.dispatchEvent(new CustomEvent("yu:lang"));
 }
 
 langBtn.addEventListener("click", () => applyLang(lang === "ar" ? "en" : "ar"));
@@ -100,7 +135,7 @@ links.querySelectorAll("a").forEach((a) =>
 );
 
 // Demo contact form
-const form = document.querySelector(".contact-form");
+const form = document.getElementById("demo-form");
 form.addEventListener("submit", () => {
   form.querySelector(".form-status").textContent =
     lang === "ar" ? "شكراً! هذا نموذج تجريبي ولم تُرسل أي رسالة." : "Thanks! This is a demo form — nothing was sent.";
