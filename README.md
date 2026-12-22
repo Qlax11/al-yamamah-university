@@ -17,6 +17,17 @@ A responsive, bilingual (English / العربية) one-page website about Al Yam
 
 All portal data is stored in `localStorage` on your own device; nothing is sent to a server. The sample professors and emails are placeholders (`@example.com`) — replace them with your real classes.
 
+### Design & motion
+Apple-inspired design: system font stack, big tight headlines, glass navigation bar, bento fact tiles, a swipeable college carousel and a segmented control for the portal tabs.
+
+Motion follows one "premium" identity — a single decelerating easing curve, three durations (180 ms / 450 ms / 900 ms) and staggered entrances kept under half a second:
+- Hero: words blur-rise in one by one over a drifting aurora background; on scroll the content recedes and the aurora parallaxes.
+- Scroll reveals for every section, count-up numbers, and an About statement that lights up word-by-word as you scroll.
+- Admissions timeline draws itself and fills each step in turn.
+- Portal: sliding tab indicator, calendar blocks that cascade in, a live red "now" line, sheet-style add/edit dialog, absence counters that pop and bars that slide.
+- Campus-life tiles drift at different speeds (parallax); cards follow the pointer with a soft spotlight.
+- `prefers-reduced-motion` is fully respected: everything appears instantly and nothing moves on scroll.
+
 ## Run it
 Open `index.html` in a browser, or visit the GitHub Pages site: https://qlax11.github.io/al-yamamah-university/
 
@@ -27,3 +38,4 @@ Open `index.html` in a browser, or visit the GitHub Pages site: https://qlax11.g
 | `styles.css` | Styling and responsive layout |
 | `script.js` | Language toggle, mobile menu, demo contact form |
 | `portal.js` | Student portal: calendar, absences, contact professor |
+| `motion.js` | Scroll reveals, parallax, counters, carousel, tab indicator, dialog motion |

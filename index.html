@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Al Yamamah University — Student Project</title>
   <meta name="description" content="An unofficial student-made website about Al Yamamah University in Riyadh, Saudi Arabia." />
+  <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
   <div class="notice" role="note">
     <span data-i18n="notice">Unofficial student project — not affiliated with Al Yamamah University. For official information visit</span>
     <a href="https://yu.edu.sa" target="_blank" rel="noopener">yu.edu.sa</a>
@@ -20,13 +24,10 @@
     <div class="container nav">
       <a href="#top" class="brand" aria-label="Home">
         <span class="brand-mark">YU</span>
-        <span class="brand-text">
-          <strong data-i18n="brand">Al Yamamah University</strong>
-          <small data-i18n="brandSub">Riyadh · Saudi Arabia</small>
-        </span>
+        <strong data-i18n="brand">Al Yamamah University</strong>
       </a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
+        <span></span><span></span>
       </button>
       <nav class="nav-links" aria-label="Main">
         <a href="#about" data-i18n="navAbout">About</a>
@@ -43,83 +44,107 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero">
+      <div class="aurora" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      </div>
+      <div class="hero-grid" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <p class="eyebrow" data-i18n="heroEyebrow">Private university · Est. 2001</p>
-        <h1 data-i18n="heroTitle">Shaping the leaders of tomorrow's Saudi Arabia</h1>
-        <p class="lead" data-i18n="heroLead">Al Yamamah University offers English-taught programs in business, engineering, computing and law, with a focus on entrepreneurship and real-world practice.</p>
+        <p class="hero-eyebrow" data-i18n="heroEyebrow">Private university · Est. 2001</p>
+        <h1 class="hero-title" data-i18n="heroTitle" data-split>Shaping tomorrow's leaders.</h1>
+        <p class="hero-lead" data-i18n="heroLead">Al Yamamah University offers English-taught programs in business, engineering, computing and law, with a focus on entrepreneurship and real-world practice.</p>
         <div class="hero-actions">
           <a href="#colleges" class="btn btn-primary" data-i18n="heroCta1">Explore programs</a>
-          <a href="#admissions" class="btn btn-ghost" data-i18n="heroCta2">How to apply</a>
+          <a href="#portal" class="btn btn-glass" data-i18n="heroCta2">Open student portal</a>
         </div>
       </div>
-      <div class="hero-pattern" aria-hidden="true"></div>
+      <a href="#facts" class="scroll-cue" aria-label="Scroll down"><span></span></a>
     </section>
 
-    <!-- Quick facts -->
-    <section class="facts">
-      <div class="container facts-grid">
-        <div class="fact"><span class="fact-num">2001</span><span class="fact-label" data-i18n="fact1">Year founded</span></div>
-        <div class="fact"><span class="fact-num">4</span><span class="fact-label" data-i18n="fact2">Colleges</span></div>
-        <div class="fact"><span class="fact-num" data-i18n="fact3num">EN</span><span class="fact-label" data-i18n="fact3">Language of instruction</span></div>
-        <div class="fact"><span class="fact-num" data-i18n="fact4num">RUH</span><span class="fact-label" data-i18n="fact4">Based in Riyadh</span></div>
+    <!-- Quick facts (bento) -->
+    <section id="facts" class="section section-alt">
+      <div class="container">
+        <div class="bento" data-stagger>
+          <div class="tb tb-wide spot">
+            <span class="tb-num grad-text" data-count="2001" data-from="1960">2001</span>
+            <span class="tb-label" data-i18n="fact1">Year founded</span>
+          </div>
+          <div class="tb spot">
+            <span class="tb-num grad-text" data-count="4">4</span>
+            <span class="tb-label" data-i18n="fact2">Colleges</span>
+          </div>
+          <div class="tb spot">
+            <span class="tb-num grad-text" data-i18n="fact3num">EN</span>
+            <span class="tb-label" data-i18n="fact3">Language of instruction</span>
+          </div>
+          <div class="tb tb-wide tb-dark spot">
+            <span class="tb-num" data-i18n="fact4num">RUH</span>
+            <span class="tb-label" data-i18n="fact4">Based in Riyadh</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- About -->
     <section id="about" class="section">
-      <div class="container two-col">
-        <div>
-          <p class="eyebrow" data-i18n="aboutEyebrow">About the university</p>
-          <h2 data-i18n="aboutTitle">A tradition of private higher education</h2>
-        </div>
-        <div class="prose">
-          <p data-i18n="aboutP1">Al Yamamah began in 2001 as Al Yamamah College, one of the early private higher-education institutions in Saudi Arabia, and later grew into a full university.</p>
-          <p data-i18n="aboutP2">Its programs are designed around the needs of the Saudi economy, combining academic study with internships, industry partnerships and a strong culture of entrepreneurship.</p>
-          <ul class="values">
-            <li data-i18n="value1">Entrepreneurship & innovation</li>
-            <li data-i18n="value2">Industry-connected learning</li>
-            <li data-i18n="value3">Ethics & community service</li>
-          </ul>
-        </div>
+      <div class="container narrow">
+        <p class="eyebrow" data-reveal data-i18n="aboutEyebrow">About the university</p>
+        <h2 class="display" data-reveal style="--d:1" data-i18n="aboutTitle">A tradition of private higher education</h2>
+        <p class="statement" data-highlight data-i18n="aboutP1">Al Yamamah began in 2001 as Al Yamamah College, one of the early private higher-education institutions in Saudi Arabia, and later grew into a full university.</p>
+        <p class="statement" data-highlight data-i18n="aboutP2">Its programs are designed around the needs of the Saudi economy, combining academic study with internships, industry partnerships and a strong culture of entrepreneurship.</p>
+        <ul class="values" data-stagger>
+          <li data-i18n="value1">Entrepreneurship & innovation</li>
+          <li data-i18n="value2">Industry-connected learning</li>
+          <li data-i18n="value3">Ethics & community service</li>
+        </ul>
       </div>
     </section>
 
     <!-- Colleges -->
     <section id="colleges" class="section section-alt">
-      <div class="container">
-        <p class="eyebrow center" data-i18n="collegesEyebrow">Academics</p>
-        <h2 class="center" data-i18n="collegesTitle">Our colleges</h2>
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">📊</div>
-            <h3 data-i18n="c1Title">College of Business Administration</h3>
-            <p data-i18n="c1Text">Accounting, finance, management, marketing and related business disciplines.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🏛️</div>
-            <h3 data-i18n="c2Title">College of Engineering & Architecture</h3>
-            <p data-i18n="c2Text">Architecture and engineering programs built on design studios and hands-on labs.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">💻</div>
-            <h3 data-i18n="c3Title">College of Computer & Information Systems</h3>
-            <p data-i18n="c3Text">Computing and information systems for the digital economy and Vision 2030.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">⚖️</div>
-            <h3 data-i18n="c4Title">College of Law</h3>
-            <p data-i18n="c4Text">Legal education grounded in Saudi regulations and international business law.</p>
-          </article>
+      <div class="container section-head">
+        <div data-reveal>
+          <p class="eyebrow" data-i18n="collegesEyebrow">Academics</p>
+          <h2 class="display" data-i18n="collegesTitle">Our colleges</h2>
         </div>
+        <div class="carousel-nav" data-reveal style="--d:1">
+          <button class="circle-btn" type="button" data-dir="-1" aria-label="Previous">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="circle-btn" type="button" data-dir="1" aria-label="Next">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="carousel" data-stagger>
+        <article class="college c-business spot">
+          <span class="college-icon" aria-hidden="true">📊</span>
+          <h3 data-i18n="c1Title">College of Business Administration</h3>
+          <p data-i18n="c1Text">Accounting, finance, management, marketing and related business disciplines.</p>
+        </article>
+        <article class="college c-eng spot">
+          <span class="college-icon" aria-hidden="true">🏛️</span>
+          <h3 data-i18n="c2Title">College of Engineering & Architecture</h3>
+          <p data-i18n="c2Text">Architecture and engineering programs built on design studios and hands-on labs.</p>
+        </article>
+        <article class="college c-cs spot">
+          <span class="college-icon" aria-hidden="true">💻</span>
+          <h3 data-i18n="c3Title">College of Computer & Information Systems</h3>
+          <p data-i18n="c3Text">Computing and information systems for the digital economy and Vision 2030.</p>
+        </article>
+        <article class="college c-law spot">
+          <span class="college-icon" aria-hidden="true">⚖️</span>
+          <h3 data-i18n="c4Title">College of Law</h3>
+          <p data-i18n="c4Text">Legal education grounded in Saudi regulations and international business law.</p>
+        </article>
       </div>
     </section>
 
     <!-- Admissions -->
     <section id="admissions" class="section">
       <div class="container">
-        <p class="eyebrow center" data-i18n="admEyebrow">Admissions</p>
-        <h2 class="center" data-i18n="admTitle">Your path to Al Yamamah</h2>
-        <ol class="steps">
+        <p class="eyebrow center" data-reveal data-i18n="admEyebrow">Admissions</p>
+        <h2 class="display center" data-reveal style="--d:1" data-i18n="admTitle">Your path to Al Yamamah</h2>
+        <ol class="steps" data-stagger>
           <li>
             <span class="step-num">1</span>
             <h3 data-i18n="s1Title">Choose a program</h3>
@@ -141,7 +166,7 @@
             <p data-i18n="s4Text">Attend orientation and begin your studies.</p>
           </li>
         </ol>
-        <p class="center">
+        <p class="center" data-reveal>
           <a class="btn btn-primary" href="https://yu.edu.sa" target="_blank" rel="noopener" data-i18n="admCta">Visit the official admissions site</a>
         </p>
       </div>
@@ -150,56 +175,59 @@
     <!-- Student portal -->
     <section id="portal" class="section section-alt">
       <div class="container">
-        <p class="eyebrow center" data-i18n="portalEyebrow">Student portal</p>
-        <h2 class="center" data-i18n="portalTitle">My semester</h2>
-        <p class="center hint" data-i18n="portalHint">Your classes, absences and messages are saved only in this browser.</p>
+        <p class="eyebrow center" data-reveal data-i18n="portalEyebrow">Student portal</p>
+        <h2 class="display center grad-text portal-title" data-reveal style="--d:1" data-i18n="portalTitle">My semester</h2>
+        <p class="center hint" data-reveal style="--d:2" data-i18n="portalHint">Your classes, absences and messages are saved only in this browser.</p>
 
-        <div class="tabs" role="tablist">
+        <div class="tabs" role="tablist" data-reveal style="--d:3">
+          <span class="tab-indicator" aria-hidden="true"></span>
           <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="schedule" data-i18n="tabSchedule">📅 Class calendar</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="absences" data-i18n="tabAbsences">📋 Absences</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="contact" data-i18n="tabContact">✉️ Contact professor</button>
         </div>
 
-        <!-- Class calendar -->
-        <div class="tab-panel" id="panel-schedule" role="tabpanel">
-          <div class="panel-bar">
-            <p id="today-summary" class="today-summary"></p>
-            <div class="panel-actions">
-              <button class="btn btn-small btn-primary" type="button" id="add-class" data-i18n="addClass">+ Add class</button>
-              <button class="btn btn-small btn-ghost-dark" type="button" id="reset-demo" data-i18n="resetDemo">Reset demo</button>
-              <button class="btn btn-small btn-ghost-dark" type="button" id="clear-all" data-i18n="clearAll">Clear all</button>
-            </div>
-          </div>
-          <div class="cal-scroll"><div id="calendar" class="calendar"></div></div>
-          <p class="hint" data-i18n="calHint">Tip: click a class to edit or delete it.</p>
-        </div>
-
-        <!-- Absences -->
-        <div class="tab-panel" id="panel-absences" role="tabpanel" hidden>
-          <div class="panel-bar"><p id="absence-summary" class="today-summary"></p></div>
-          <div id="absence-list" class="abs-grid"></div>
-          <p class="hint" data-i18n="absHint">The default limit is 25% of a 15-week semester's sessions. Check your college's attendance policy and change the limit if needed.</p>
-        </div>
-
-        <!-- Contact professor -->
-        <div class="tab-panel" id="panel-contact" role="tabpanel" hidden>
-          <div class="contact-layout">
-            <div id="prof-list" class="prof-list"></div>
-            <form id="prof-form" class="contact-form">
-              <div class="form-grid">
-                <label><span data-i18n="cfName">Your name</span><input name="sname" type="text" autocomplete="name" /></label>
-                <label><span data-i18n="cfId">Student ID</span><input name="sid" type="text" /></label>
-              </div>
-              <label><span data-i18n="cfProf">Professor / course</span><select name="course"></select></label>
-              <label><span data-i18n="cfTpl">Message type</span><select name="tpl"></select></label>
-              <label><span data-i18n="cfSubject">Subject</span><input name="subject" type="text" required /></label>
-              <label><span data-i18n="cfBody">Message</span><textarea name="body" rows="9" required></textarea></label>
+        <div class="portal-body" data-reveal style="--d:4">
+          <!-- Class calendar -->
+          <div class="tab-panel" id="panel-schedule" role="tabpanel">
+            <div class="panel-bar">
+              <p id="today-summary" class="today-summary"></p>
               <div class="panel-actions">
-                <button class="btn btn-primary" type="submit" data-i18n="cfSend">Open in email app</button>
-                <button class="btn btn-ghost-dark" type="button" id="copy-msg" data-i18n="cfCopy">Copy message</button>
+                <button class="btn btn-small btn-primary" type="button" id="add-class" data-i18n="addClass">+ Add class</button>
+                <button class="btn btn-small btn-ghost-dark" type="button" id="reset-demo" data-i18n="resetDemo">Reset demo</button>
+                <button class="btn btn-small btn-ghost-dark" type="button" id="clear-all" data-i18n="clearAll">Clear all</button>
               </div>
-              <p class="form-status" id="prof-status" aria-live="polite"></p>
-            </form>
+            </div>
+            <div class="cal-scroll"><div id="calendar" class="calendar"></div></div>
+            <p class="hint" data-i18n="calHint">Tip: click a class to edit or delete it.</p>
+          </div>
+
+          <!-- Absences -->
+          <div class="tab-panel" id="panel-absences" role="tabpanel" hidden>
+            <div class="panel-bar"><p id="absence-summary" class="today-summary"></p></div>
+            <div id="absence-list" class="abs-grid"></div>
+            <p class="hint" data-i18n="absHint">The default limit is 25% of a 15-week semester's sessions. Check your college's attendance policy and change the limit if needed.</p>
+          </div>
+
+          <!-- Contact professor -->
+          <div class="tab-panel" id="panel-contact" role="tabpanel" hidden>
+            <div class="contact-layout">
+              <div id="prof-list" class="prof-list"></div>
+              <form id="prof-form" class="contact-form">
+                <div class="form-grid">
+                  <label><span data-i18n="cfName">Your name</span><input name="sname" type="text" autocomplete="name" /></label>
+                  <label><span data-i18n="cfId">Student ID</span><input name="sid" type="text" /></label>
+                </div>
+                <label><span data-i18n="cfProf">Professor / course</span><select name="course"></select></label>
+                <label><span data-i18n="cfTpl">Message type</span><select name="tpl"></select></label>
+                <label><span data-i18n="cfSubject">Subject</span><input name="subject" type="text" required /></label>
+                <label><span data-i18n="cfBody">Message</span><textarea name="body" rows="9" required></textarea></label>
+                <div class="panel-actions">
+                  <button class="btn btn-primary" type="submit" data-i18n="cfSend">Open in email app</button>
+                  <button class="btn btn-ghost-dark" type="button" id="copy-msg" data-i18n="cfCopy">Copy message</button>
+                </div>
+                <p class="form-status" id="prof-status" aria-live="polite"></p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -207,17 +235,17 @@
 
     <!-- Campus life -->
     <section id="life" class="section section-dark">
-      <div class="container two-col">
-        <div>
-          <p class="eyebrow light" data-i18n="lifeEyebrow">Campus life</p>
-          <h2 data-i18n="lifeTitle">More than a classroom</h2>
-          <p data-i18n="lifeText">Student clubs, sports, competitions and entrepreneurship events give every student a chance to lead, build and connect.</p>
+      <div class="container">
+        <div class="life-head" data-reveal>
+          <p class="eyebrow" data-i18n="lifeEyebrow">Campus life</p>
+          <h2 class="display" data-i18n="lifeTitle">More than a classroom</h2>
+          <p class="life-text" data-i18n="lifeText">Student clubs, sports, competitions and entrepreneurship events give every student a chance to lead, build and connect.</p>
         </div>
-        <div class="tiles">
-          <div class="tile" data-i18n="t1">Student clubs</div>
-          <div class="tile" data-i18n="t2">Sports</div>
-          <div class="tile" data-i18n="t3">Startup events</div>
-          <div class="tile" data-i18n="t4">Library & labs</div>
+        <div class="tiles" data-reveal="fade">
+          <div class="tile t-a" data-speed="-0.08"><span class="tile-icon" aria-hidden="true">🎭</span><span data-i18n="t1">Student clubs</span></div>
+          <div class="tile t-b" data-speed="0.05"><span class="tile-icon" aria-hidden="true">⚽</span><span data-i18n="t2">Sports</span></div>
+          <div class="tile t-c" data-speed="-0.04"><span class="tile-icon" aria-hidden="true">🚀</span><span data-i18n="t3">Startup events</span></div>
+          <div class="tile t-d" data-speed="0.09"><span class="tile-icon" aria-hidden="true">📚</span><span data-i18n="t4">Library & labs</span></div>
         </div>
       </div>
     </section>
@@ -225,13 +253,13 @@
     <!-- Contact -->
     <section id="contact" class="section">
       <div class="container two-col">
-        <div>
+        <div data-reveal>
           <p class="eyebrow" data-i18n="contactEyebrow">Get in touch</p>
-          <h2 data-i18n="contactTitle">Contact</h2>
-          <p data-i18n="contactText">This is a student project. For admissions, phone numbers and campus addresses, please use the official university website.</p>
-          <a class="btn btn-ghost-dark" href="https://yu.edu.sa" target="_blank" rel="noopener">yu.edu.sa ↗</a>
+          <h2 class="display" data-i18n="contactTitle">Contact</h2>
+          <p class="muted" data-i18n="contactText">This is a student project. For admissions, phone numbers and campus addresses, please use the official university website.</p>
+          <a class="link-arrow" href="https://yu.edu.sa" target="_blank" rel="noopener">yu.edu.sa ›</a>
         </div>
-        <form class="contact-form" id="demo-form" onsubmit="return false;">
+        <form class="contact-form" id="demo-form" data-reveal style="--d:1" onsubmit="return false;">
           <label><span data-i18n="fName">Name</span><input type="text" required /></label>
           <label><span data-i18n="fEmail">Email</span><input type="email" required /></label>
           <label><span data-i18n="fMsg">Message</span><textarea rows="4" required></textarea></label>
@@ -283,5 +311,6 @@
 
   <script src="script.js"></script>
   <script src="portal.js"></script>
+  <script src="motion.js"></script>
 </body>
 </html>
